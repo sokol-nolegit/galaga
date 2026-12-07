@@ -450,26 +450,26 @@ const startBtn = document.getElementById("start");
 const difficulties = {
   easy: {
     name: "Новичок",
-    lives: 5,
-    enemySpeed: 1.1,
+    lives: 3,
+    enemySpeed: 1,
     spawnRate: 85,
     enemyCount: 4
   },
 
   medium: {
     name: "Любитель",
-    lives: 3,
-    enemySpeed: 1.8,
+    lives: 2,
+    enemySpeed: 1.6,
     spawnRate: 65,
-    enemyCount: 6
+    enemyCount: 5
   },
 
   hard: {
     name: "Профи",
-    lives: 2,
-    enemySpeed: 2.7,
+    lives: 1,
+    enemySpeed: 2.5,
     spawnRate: 45,
-    enemyCount: 9
+    enemyCount: 10
   }
 };
 
@@ -684,14 +684,14 @@ function updateEnemies() {
   enemies.forEach(enemy => {
     enemy.y += enemy.speed;
 
-    enemy.shootTimer--;
+    enemy.shootTimer-= 0.5;
       if (enemy.shootTimer <= 0) {
       enemyBullets.push({
         x: enemy.x + enemy.width / 2 - 3,
         y: enemy.y + enemy.height,
         width: 6,
         height: 12,
-        speed: 4 + wave * 0.2
+        speed: 2.5 + wave * 0.4
       });
 
       enemy.shootTimer =
