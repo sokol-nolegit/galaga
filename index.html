@@ -1,4 +1,438 @@
-document.getElementById("start").textContent = "ПЕРЕЗАПУСТИТЬ";
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAGA</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game {
+    width: 100%;
+    max-width: 520px;
+    padding: 15px;
+    text-align: center;
+}
+
+h1 {
+    color: #43d9ff;
+    letter-spacing: 8px;
+    font-size: 36px;
+    text-shadow: 0 0 15px #00bfff;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #111a30;
+    border: 1px solid #24466e;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #030611;
+    border: 2px solid #2876a8;
+    box-shadow: 0 0 20px #0077ff44;
+    touch-action: none;
+}
+
+button {
+    background: #087cce;
+    color: white;
+    border: 0;
+    padding: 13px 30px;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #13a5ff;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    gap: 12px;
+}
+
+.controls button {
+    flex: 1;
+    margin: 0;
+    padding: 17px;
+    background: #172d4d;
+    border: 1px solid #3289c9;
+    font-size: 22px;
+    touch-action: none;
+    user-select: none;
+}
+
+.hint {
+    color: #8498b7;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="game">
+
+<h1>GALAGA</h1>
+
+<div class="info">
+    <span>Очки: <b id="score">0</b></span>
+    <span>Жизни: <b id="lives">3</b></span>
+    <span>Волна: <b id="wave">1</b></span>
+</div>
+
+<canvas id="canvas" width="480" height="640"></canvas>
+
+<button id="start">НАЧАТЬ ИГРУ</button>
+
+<div class="controls">
+    <button id="left">◀</button>
+    <button id="fire">🔥</button>
+    <button id="right">▶</button>
+</div>
+
+<div class="hint">
+    ← → или A/D — движение · ПРОБЕЛ — стрельба
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const W = canvas.width;
+const H = canvas.height;
+
+let score = 0;
+let lives = 3;
+let wave = 1;
+
+let running = false;
+let gameOver = false;
+
+let bullets = [];
+let enemies = [];
+let stars = [];
+
+let keys = {};
+let lastShot = 0;
+let enemyTimer = 0;
+let animationId = null;
+
+const player = {
+    x: W / 2,
+    y: H - 65,
+    width: 34,
+    height: 32,
+    speed: 5,
+    invulnerable: 0
+};
+
+// Звёздное небо
+for (let i = 0; i < 90; i++) {
+    stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        speed: 0.4 + Math.random() * 1.5,
+        size: Math.random() * 2
+    });
+}
+
+function drawStars() {
+    ctx.fillStyle = "white";
+
+    stars.forEach(star => {
+        ctx.globalAlpha = 0.3 + Math.random() * 0.6;
+        ctx.fillRect(star.x, star.y, star.size, star.size);
+
+        if (running) {
+            star.y += star.speed;
+
+            if (star.y > H) {
+                star.y = 0;
+                star.x = Math.random() * W;
+            }
+        }
+    });
+
+    ctx.globalAlpha = 1;
+}
+
+// Рисуем корабль
+function drawPlayer() {
+    if (player.invulnerable > 0 &&
+        Math.floor(player.invulnerable / 5) % 2 === 0) {
+        return;
+    }
+
+    ctx.save();
+    ctx.translate(player.x, player.y);
+
+    ctx.fillStyle = "#00bfff";
+    ctx.beginPath();
+    ctx.moveTo(0, -20);
+    ctx.lineTo(-17, 15);
+    ctx.lineTo(-7, 10);
+    ctx.lineTo(0, 17);
+    ctx.lineTo(7, 10);
+    ctx.lineTo(17, 15);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.lineTo(-5, 5);
+    ctx.lineTo(5, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffb52e";
+    ctx.fillRect(-5, 15, 4, 8);
+    ctx.fillRect(2, 15, 4, 8);
+
+    ctx.restore();
+}
+
+// Создание врагов
+function createEnemy() {
+    const x = 35 + Math.random() * (W - 70);
+    enemies.push({
+        x: x,
+        y: -30,
+        width: 28,
+        height: 25,
+        speed: 1.2 + wave * 0.2,
+        phase: Math.random() * 6,
+        color: ["#ff315b", "#ffae32", "#bd5cff"][Math.floor(Math.random() * 3)]
+    });
+}
+
+function drawEnemy(enemy) {
+    ctx.save();
+    ctx.translate(enemy.x, enemy.y);
+
+    ctx.fillStyle = enemy.color;
+
+    ctx.beginPath();
+    ctx.moveTo(0, 15);
+    ctx.lineTo(-14, -5);
+    ctx.lineTo(-8, -12);
+    ctx.lineTo(0, -5);
+    ctx.lineTo(8, -12);
+    ctx.lineTo(14, -5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "white";
+    ctx.fillRect(-7, -3, 4, 4);
+    ctx.fillRect(3, -3, 4, 4);
+
+    ctx.restore();
+}
+
+// Стрельба
+function shoot() {
+    const now = Date.now();
+
+    if (now - lastShot < 260) return;
+
+    lastShot = now;
+
+    bullets.push({
+        x: player.x,
+        y: player.y - 20,
+        speed: 8
+    });
+}
+
+function updateBullets() {
+    bullets.forEach(bullet => {
+        bullet.y -= bullet.speed;
+    });
+
+    bullets = bullets.filter(b => b.y > 0);
+}
+
+function updateEnemies() {
+    enemyTimer++;
+
+    if (enemyTimer > Math.max(25, 85 - wave * 5)) {
+        createEnemy();
+        enemyTimer = 0;
+    }
+
+    enemies.forEach(enemy => {
+        enemy.y += enemy.speed;
+        enemy.x += Math.sin(enemy.y * 0.025 + enemy.phase) * 1.3;
+    });
+
+    enemies = enemies.filter(enemy => enemy.y < H + 30);
+}
+
+// Проверка столкновений
+function collisions() {
+    bullets.forEach((bullet, bi) => {
+        enemies.forEach((enemy, ei) => {
+            if (
+                Math.abs(bullet.x - enemy.x) < 19 &&
+                Math.abs(bullet.y - enemy.y) < 19
+            ) {
+                bullets.splice(bi, 1);
+                enemies.splice(ei, 1);
+                score += 100;
+
+                updateInfo();
+            }
+        });
+    });
+
+    if (player.invulnerable > 0) {
+        player.invulnerable--;
+        return;
+    }
+
+    enemies.forEach((enemy, index) => {
+        if (
+            Math.abs(player.x - enemy.x) < 25 &&
+            Math.abs(player.y - enemy.y) < 25
+        ) {
+            enemies.splice(index, 1);
+            loseLife();
+        }
+    });
+
+    enemies = enemies.filter(enemy => {
+        if (enemy.y > H - 10) {
+            loseLife();
+            return false;
+        }
+        return true;
+    });
+}
+
+function loseLife() {
+    if (player.invulnerable > 0) return;
+
+    lives--;
+    player.invulnerable = 100;
+
+    updateInfo();
+
+    if (lives <= 0) {
+        endGame();
+    }
+}
+
+function updateInfo() {
+    document.getElementById("score").textContent = score;
+    document.getElementById("lives").textContent = lives;
+    document.getElementById("wave").textContent = wave;
+}
+
+function updatePlayer() {
+    if (keys["ArrowLeft"]  keys["a"]  keys["A"]) {
+        player.x -= player.speed;
+    }
+
+    if (keys["ArrowRight"]  keys["d"]  keys["D"]) {
+        player.x += player.speed;
+    }
+
+    player.x = Math.max(20, Math.min(W - 20, player.x));
+
+    if (keys[" "]) {
+        shoot();
+    }
+}
+
+// Главный игровой цикл
+function loop() {
+    if (!running) return;
+
+    ctx.clearRect(0, 0, W, H);
+
+    drawStars();
+
+    updatePlayer();
+    updateBullets();
+    updateEnemies();
+    collisions();
+
+    // Переход на следующую волну
+    if (score >= wave * 1000) {
+        wave++;
+        updateInfo();
+    }
+
+    bullets.forEach(bullet => {
+        ctx.fillStyle = "#ffe66d";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#ffe66d";
+        ctx.fillRect(bullet.x - 2, bullet.y, 4, 12);
+        ctx.shadowBlur = 0;
+    });
+
+    enemies.forEach(drawEnemy);
+    drawPlayer();
+
+    if (running) {
+        animationId = requestAnimationFrame(loop);
+    }
+}
+
+// Старт
+function startGame() {
+    if (animationId) {
+        cancelAnimationFrame(animationId);
+    }
+
+    score = 0;
+    lives = 3;
+    wave = 1;
+
+    bullets = [];
+    enemies = [];
+
+    enemyTimer = 0;
+    lastShot = 0;
+
+    player.x = W / 2;
+    player.invulnerable = 0;
+
+    keys = {};
+
+    gameOver = false;
+    running = true;
+
+    updateInfo();
+    document.getElementById("start").textContent = "ПЕРЕЗАПУСТИТЬ";
 
     loop();
 }
@@ -25,6 +459,7 @@ function endGame() {
 
 document.getElementById("start").addEventListener("click", startGame);
 
+// Клавиатура
 document.addEventListener("keydown", e => {
     if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) {
         e.preventDefault();
@@ -37,6 +472,7 @@ document.addEventListener("keyup", e => {
     keys[e.key] = false;
 });
 
+// Мобильное управление
 function bindButton(id, key) {
     const button = document.getElementById(id);
 
