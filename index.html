@@ -1250,19 +1250,19 @@ async function saveScore() {
 
     document.getElementById("game-modal").style.display = "none";
 
-    setStatus("🏆 Результат сохранён!");
+setStatus("🏆 Результат сохранён!");
 
-    await loadLeaderboard();
+await loadLeaderboard();
 
-  } catch (error) {
-    console.error("Save error:", error);
+} catch (error) {
+  console.error("Save error:", error);
 
-    alert("Не удалось сохранить результат.");
+  alert("Не удалось сохранить результат.");
 
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "Сохранить";
-  }
+} finally {
+  saveButton.disabled = false;
+  saveButton.textContent = "Сохранить";
+}
 }
 
 document.getElementById("save-score-btn")
