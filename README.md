@@ -21,7 +21,3 @@
 * **Владелец:** [SokolNoLegit](https://github.com/sokol-nolegit)
 
 * **Вопросы по работе:** [тыкайте](https://github.com/sokol-nolegit/galaga/pulls)
-
-<td valign="middle">
-  <img src="./cat.gif" alt="котек" width="200" height="200">
-</td>
