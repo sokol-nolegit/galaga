@@ -514,7 +514,11 @@ function updateHUD() {
 }
 
 function setStatus(message) {
-  document.getElementById("status").textContent = message;
+  const statusElement = document.getElementById("status");
+
+  if (statusElement) {
+    statusElement.textContent = message;
+  }
 }
 
 const stars = [];
