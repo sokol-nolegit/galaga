@@ -990,24 +990,36 @@ document.addEventListener("keyup", event => {
     keys.fire = false;
   }
 });
-    
+
+
+
 function bindMobileButton(id, key) {
   const button = document.getElementById(id);
 
-  button.addEventListener("pointerdown", event => {
+  if (!button) {
+    console.warn("Mobile button not found:", id);
+    return;
+  }
+
+  button.addEventListener("touchstart", (event) => {
     event.preventDefault();
     keys[key] = true;
   });
 
-  button.addEventListener("pointerup", () => {
+  button.addEventListener("touchend", (event) => {
+    event.preventDefault();
     keys[key] = false;
   });
 
-  button.addEventListener("pointerleave", () => {
+  button.addEventListener("mousedown", () => {
+    keys[key] = true;
+  });
+
+  button.addEventListener("mouseup", () => {
     keys[key] = false;
   });
 
-  button.addEventListener("pointercancel", () => {
+  button.addEventListener("mouseleave", () => {
     keys[key] = false;
   });
 }
