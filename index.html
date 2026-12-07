@@ -152,7 +152,7 @@ const player = {
     y: H - 65,
     width: 34,
     height: 32,
-    speed: 5,
+    speed: 3,
     invulnerable: 0
 };
 
@@ -369,9 +369,8 @@ function updatePlayer() {
 
     player.x = Math.max(20, Math.min(W - 20, player.x));
 
-    if (keys[" "]) {
-        shoot();
-    }
+    // Автоматическая стрельба
+    shoot();
 }
 
 // Главный игровой цикл
