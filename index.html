@@ -775,12 +775,14 @@ function drawParticles() {
 }
 
 function checkCollisions() {
-  // Player bullets vs enemies
+  for (let bi = bullets.length - 1; bi >= 0; bi--) {
+    for (let ei = enemies.length - 1; ei >= 0; ei--) {
+      const bullet = bullets[bi];
+      const enemy = enemies[ei];
 
-  bullets.forEach((bullet, bi) => {
-    enemies.forEach((enemy, ei) => {
       if (collision(bullet, enemy)) {
         score += enemy.points;
+        waveKills++;
 
         createExplosion(
           enemy.x + enemy.width / 2,
@@ -792,9 +794,32 @@ function checkCollisions() {
         bullets.splice(bi, 1);
 
         updateHUD();
+        break;
       }
-    });
-  });
+    }
+  }
+
+  for (let i = enemyBullets.length - 1; i >= 0; i--) {
+    if (!running) return;
+
+    if (collision(enemyBullets[i], player)) {
+      enemyBullets.splice(i, 1);
+      loseLife();
+    }
+  }
+
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    if (!running) return;
+
+    if (collision(enemies[i], player)) {
+      const enemy = enemies[i];
+
+      createExplosion(enemy.x, enemy.y, enemy.color);
+      enemies.splice(i, 1);
+      loseLife();
+    }
+  }
+}
 
   enemyBullets.forEach((bullet, index) => {
     if (collision(bullet, player)) {
@@ -836,17 +861,20 @@ function loseLife() {
 let waveKills = 0;
 
 function checkWave() {
-  if (enemies.length === 0 && frame > 30) {
-    if (waveKills >= settings.enemyCount * 4) {
-      wave++;
-      waveKills = 0;
+  if (!running) return;
 
-      settings.enemySpeed += 0.15;
+  if (waveKills >= settings.enemyCount * 4) {
+    wave++;
+    waveKills = 0;
 
-      setStatus("🌊 Волна " + wave);
+    settings.enemySpeed += 0.15;
+    settings.spawnRate = Math.max(
+      20,
+      settings.spawnRate - 3
+    );
 
-      updateHUD();
-    }
+    setStatus("🌊 Волна " + wave);
+    updateHUD();
   }
 }
 
@@ -887,9 +915,7 @@ shoot();
 
   checkCollisions();
   checkWave();
-
-  waveKills = Math.floor(score / 100);
-    drawBackground();
+  drawBackground();
   drawParticles();
   drawBullets();
   drawEnemyBullets();
@@ -990,8 +1016,12 @@ document.addEventListener("keyup", event => {
     keys.fire = false;
   }
 });
-
-
+  
+window.addEventListener("blur", () => {
+  keys.left = false;
+  keys.right = false;
+  keys.fire = false;
+});
 
 function bindMobileButton(id, key) {
   const button = document.getElementById(id);
@@ -1277,10 +1307,10 @@ document.getElementById("lb-diff-label").textContent =
   settings.name;
 
 renderEmptyLeaderboard();
-
 initializeFirebase();
-
 setStatus("Готов к запуску!");
+drawBackground();
+drawPlayer();
 
 </script>
 </body>
