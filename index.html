@@ -374,12 +374,11 @@ tr:last-child td {
 
   <div class="mobile-controls">
     <button id="left">◀</button>
-    <button id="fire">🔥</button>
     <button id="right">▶</button>
   </div>
 
   <div class="hint">
-    ← → или A/D — движение · ПРОБЕЛ — стрельба
+    ← → или A/D — движение
   </div>
 
   <div class="leaderboard">
@@ -873,9 +872,7 @@ function updateGame() {
     Math.min(W - player.width, player.x)
   );
 
-  if (keys.fire) {
-    shoot();
-  }
+shoot();
 
   if (frame % settings.spawnRate === 0) {
     if (enemies.length < settings.enemyCount + wave) {
@@ -1052,6 +1049,7 @@ async function initializeFirebase() {
     const app = appModule.initializeApp(firebaseConfig);
 
     const auth = authModule.getAuth(app);
+    window.firebaseAuth = auth;
     await authModule.signInAnonymously(auth);
 
     db = firestoreModule.getFirestore(app);
@@ -1191,11 +1189,14 @@ async function loadLeaderboard() {
   }
 }
 
+
 async function saveScore() {
   const nameInput = document.getElementById("player-name");
+  const saveButton = document.getElementById("save-score-btn");
 
   const name = nameInput.value.trim();
-    if (!name) {
+
+  if (!name) {
     alert("Введите имя игрока!");
     return;
   }
@@ -1205,10 +1206,17 @@ async function saveScore() {
     return;
   }
 
-  const saveButton = document.getElementById("save-score-btn");
+  const user = window.firebaseAuth?.currentUser;
 
-  saveButton.disabled = true;
-  saveButton.textContent = "Сохранение...";
+  if (!user) {
+    alert("Игрок не авторизован. Обновите страницу.");
+    return;
+  }
+
+  if (saveButton) {
+    saveButton.disabled = true;
+    saveButton.textContent = "Сохранение...";
+  }
 
   try {
     const { collection, addDoc, serverTimestamp } =
@@ -1219,8 +1227,26 @@ async function saveScore() {
       score: score,
       difficulty: difficulty,
       wave: wave,
+      ownerUid: user.uid,
       createdAt: serverTimestamp()
     });
+
+    alert("Рекорд успешно сохранён!");
+
+    await loadLeaderboard();
+
+  } catch (error) {
+    console.error("Ошибка сохранения рекорда:", error);
+    alert("Не удалось сохранить рекорд. Попробуйте ещё раз.");
+
+  } finally {
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = "СОХРАНИТЬ";
+    }
+  }
+}
+
 
     document.getElementById("game-modal").style.display = "none";
 
