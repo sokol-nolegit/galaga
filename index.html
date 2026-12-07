@@ -1,0 +1,71 @@
+document.getElementById("start").textContent = "ПЕРЕЗАПУСТИТЬ";
+
+    loop();
+}
+
+function endGame() {
+    running = false;
+    gameOver = true;
+
+    ctx.fillStyle = "rgba(0,0,0,0.75)";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#ff405d";
+    ctx.font = "bold 38px Arial";
+    ctx.fillText("GAME OVER", W / 2, H / 2 - 20);
+
+    ctx.fillStyle = "white";
+    ctx.font = "20px Arial";
+    ctx.fillText("Очки: " + score, W / 2, H / 2 + 25);
+
+    document.getElementById("start").textContent = "ИГРАТЬ СНОВА";
+}
+
+document.getElementById("start").addEventListener("click", startGame);
+
+document.addEventListener("keydown", e => {
+    if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+        e.preventDefault();
+    }
+
+    keys[e.key] = true;
+});
+
+document.addEventListener("keyup", e => {
+    keys[e.key] = false;
+});
+
+function bindButton(id, key) {
+    const button = document.getElementById(id);
+
+    button.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        keys[key] = true;
+        button.setPointerCapture(e.pointerId);
+    });
+
+    button.addEventListener("pointerup", e => {
+        keys[key] = false;
+    });
+
+    button.addEventListener("pointercancel", () => {
+        keys[key] = false;
+    });
+
+    button.addEventListener("lostpointercapture", () => {
+        keys[key] = false;
+    });
+}
+
+bindButton("left", "ArrowLeft");
+bindButton("right", "ArrowRight");
+bindButton("fire", " ");
+
+drawStars();
+drawPlayer();
+
+</script>
+</body>
+</html>
