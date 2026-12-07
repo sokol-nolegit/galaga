@@ -407,10 +407,6 @@ tr:last-child td {
     </table>
   </div>
 
-  <div class="status" id="status">
-    Готов к запуску
-  </div>
-
 </div>
 
 <div class="modal-backdrop" id="game-modal">
@@ -1034,6 +1030,7 @@ const firebaseConfig = {
 let db = null;
 let firebaseReady = false;
 
+
 async function initializeFirebase() {
   try {
     const appModule = await import(
@@ -1044,7 +1041,14 @@ async function initializeFirebase() {
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
     );
 
+    const authModule = await import(
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"
+    );
+
     const app = appModule.initializeApp(firebaseConfig);
+
+    const auth = authModule.getAuth(app);
+    await authModule.signInAnonymously(auth);
 
     db = firestoreModule.getFirestore(app);
 
@@ -1052,17 +1056,17 @@ async function initializeFirebase() {
 
     firebaseReady = true;
 
-    setStatus("Firebase подключён");
-
+    setStatus("");
     loadLeaderboard();
 
   } catch (error) {
     console.error("Firebase error:", error);
 
-    setStatus("Firebase не подключён");
+    setStatus("Firebase не подключён.");
     renderEmptyLeaderboard();
   }
 }
+
 
 const difficultyButtons = document.querySelectorAll(
   "#diff-controls button"
