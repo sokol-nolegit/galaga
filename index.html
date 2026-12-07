@@ -1234,17 +1234,7 @@ async function saveScore() {
     alert("Рекорд успешно сохранён!");
 
     await loadLeaderboard();
-
-  } catch (error) {
-    console.error("Ошибка сохранения рекорда:", error);
-    alert("Не удалось сохранить рекорд. Попробуйте ещё раз.");
-
-  } finally {
-    if (saveButton) {
-      saveButton.disabled = false;
-      saveButton.textContent = "СОХРАНИТЬ";
-    }
-  }
+    
   } catch (error) {
     console.error("Ошибка сохранения рекорда:", error);
     alert("Не удалось сохранить рекорд. Попробуйте ещё раз.");
