@@ -357,11 +357,12 @@ function updateInfo() {
 }
 
 function updatePlayer() {
-    if (keys["ArrowLeft"]  keys["a"]  keys["A"]) {
+
+    if (keys["ArrowLeft"] || keys["a"] || keys["A"]) {
         player.x -= player.speed;
     }
 
-    if (keys["ArrowRight"]  keys["d"]  keys["D"]) {
+    if (keys["ArrowRight"] || keys["d"] || keys["D"]) {
         player.x += player.speed;
     }
 
