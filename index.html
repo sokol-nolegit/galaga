@@ -4,124 +4,357 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GALAGA</title>
+
 <style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --blue: #238636;
+  --accent: #58a6ff;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #080b18;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  margin: 0;
+  padding: 20px 12px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .game {
-    width: 100%;
-    max-width: 520px;
-    padding: 15px;
-    text-align: center;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
 }
 
 h1 {
-    color: #43d9ff;
-    letter-spacing: 8px;
-    font-size: 36px;
-    text-shadow: 0 0 15px #00bfff;
+  font-size: 25px;
+  letter-spacing: 5px;
+  margin: 8px 0 20px;
 }
 
-.info {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px;
-    background: #111a30;
-    border: 1px solid #24466e;
-    margin-bottom: 10px;
-    font-size: 15px;
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    max-height: 520px;
-    background: #030611;
-    border: 2px solid #2876a8;
-    box-shadow: 0 0 20px #0077ff44;
-    touch-action: none;
-}
-
-button {
-    background: #087cce;
-    color: white;
-    border: 0;
-    padding: 13px 30px;
-    margin-top: 15px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button:hover {
-    background: #13a5ff;
+.subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 20px;
 }
 
 .controls {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 15px;
-    gap: 12px;
+  display: flex;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.active {
+  background: #238636;
+  border-color: #3fb950;
+  color: white;
 }
 
 .controls button {
-    flex: 1;
-    margin: 0;
-    padding: 17px;
-    background: #172d4d;
-    border: 1px solid #3289c9;
-    font-size: 22px;
-    touch-action: none;
-    user-select: none;
+  flex: 1;
+  padding: 10px 4px;
+  font-size: 12px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.hud strong {
+  color: var(--green);
+  font-family: monospace;
+  font-size: 17px;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  touch-action: none;
+}
+
+.main-button {
+  width: 100%;
+  margin-top: 12px;
+  background: #238636;
+  border-color: #3fb950;
+  font-weight: bold;
+  padding: 12px;
+}
+
+.main-button:hover {
+  background: #2ea043;
+}
+
+.mobile-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mobile-controls button {
+  flex: 1;
+  font-size: 20px;
+  padding: 15px;
+  touch-action: none;
+  user-select: none;
 }
 
 .hint {
-    color: #8498b7;
-    font-size: 12px;
-    margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 12px 0 20px;
 }
 
+.leaderboard {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.leaderboard h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font-size: 12px;
+  background: #21262d;
+  padding: 3px 8px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid #21262d;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.score-col {
+  text-align: right;
+  font-family: monospace;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(1,4,9,.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.modal input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  margin: 12px 0;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media(max-width: 380px) {
+  h1 {
+    font-size: 21px;
+    letter-spacing: 3px;
+  }
+
+  .controls button {
+    font-size: 10px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <div class="game">
 
-<h1>GALAGA</h1>
+  <h1>🚀 GALAGA</h1>
+  <div class="subtitle">SPACE INVADERS ARCADE</div>
+  <div class="controls" id="diff-controls">
+    <button class="active" data-diff="easy">
+      Новичок
+    </button>
+    <button data-diff="medium">
+      Любитель
+    </button>
+    <button data-diff="hard">
+      Профи
+    </button>
+  </div>
 
-<div class="info">
-    <span>Очки: <b id="score">0</b></span>
-    <span>Жизни: <b id="lives">3</b></span>
-    <span>Волна: <b id="wave">1</b></span>
-</div>
+  <div class="hud">
+    <div>⭐ Очки<br><strong id="score">0</strong></div>
+    <div>❤️ Жизни<br><strong id="lives">5</strong></div>
+    <div>🌊 Волна<br><strong id="wave">1</strong></div>
+  </div>
 
-<canvas id="canvas" width="480" height="520"></canvas>
+  <canvas id="canvas" width="480" height="640"></canvas>
 
-<button id="start">НАЧАТЬ ИГРУ</button>
+  <button class="main-button" id="start">
+    🚀 НАЧАТЬ ИГРУ
+  </button>
 
-<div class="controls">
+  <div class="mobile-controls">
     <button id="left">◀</button>
     <button id="fire">🔥</button>
     <button id="right">▶</button>
-</div>
+  </div>
 
-<div class="hint">
+  <div class="hint">
     ← → или A/D — движение · ПРОБЕЛ — стрельба
+  </div>
+
+  <div class="leaderboard">
+    <h2>
+      🏆 Топ игроков
+      <span class="badge" id="lb-diff-label">Новичок</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Игрок</th>
+          <th style="text-align:right">Очки</th>
+        </tr>
+      </thead>
+
+      <tbody id="lb-body">
+        <tr>
+          <td colspan="3" style="text-align:center;color:#8b949e">
+            Загрузка...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="status" id="status">
+    Готов к запуску
+  </div>
+
 </div>
 
+<div class="modal-backdrop" id="game-modal">
+  <div class="modal">
+    <h3 id="modal-title">🎮 Игра окончена</h3>
+
+    <p id="final-score">
+      Очки: 0
+    </p>
+
+    <input
+      type="text"
+      id="player-name"
+      maxlength="20"
+      placeholder="Ваш ник"
+    >
+
+    <div class="modal-actions">
+      <button class="active" id="save-score-btn">
+        Сохранить
+      </button>
+
+      <button id="close-modal-btn">
+        Закрыть
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -131,377 +364,809 @@ const ctx = canvas.getContext("2d");
 const W = canvas.width;
 const H = canvas.height;
 
+const scoreEl = document.getElementById("score");
+const livesEl = document.getElementById("lives");
+const waveEl = document.getElementById("wave");
+const startBtn = document.getElementById("start");
+
+const difficulties = {
+  easy: {
+    name: "Новичок",
+    lives: 5,
+    enemySpeed: 1.1,
+    spawnRate: 85,
+    enemyCount: 4
+  },
+
+  medium: {
+    name: "Любитель",
+    lives: 3,
+    enemySpeed: 1.8,
+    spawnRate: 65,
+    enemyCount: 6
+  },
+
+  hard: {
+    name: "Профи",
+    lives: 2,
+    enemySpeed: 2.7,
+    spawnRate: 45,
+    enemyCount: 9
+  }
+};
+
+let difficulty = "easy";
+let settings = difficulties[difficulty];
+
+let player = {
+  x: W / 2 - 18,
+  y: H - 75,
+  width: 36,
+  height: 34,
+  speed: 5
+};
+
+let bullets = [];
+let enemyBullets = [];
+let enemies = [];
+let particles = [];
+
 let score = 0;
-let lives = 3;
+let lives = settings.lives;
 let wave = 1;
 
 let running = false;
 let gameOver = false;
+let frame = 0;
 
-let bullets = [];
-let enemies = [];
-let stars = [];
-
-let keys = {};
-let lastShot = 0;
-let enemyTimer = 0;
-let animationId = null;
-
-const player = {
-    x: W / 2,
-    y: H - 65,
-    width: 34,
-    height: 32,
-    speed: 3,
-    invulnerable: 0
+let keys = {
+  left: false,
+  right: false,
+  fire: false
 };
 
-// Звёздное небо
+let lastShot = 0;
+let animationId = null;
+
+function updateHUD() {
+  scoreEl.textContent = score;
+  livesEl.textContent = lives;
+  waveEl.textContent = wave;
+}
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+const stars = [];
+
 for (let i = 0; i < 90; i++) {
-    stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        speed: 0.4 + Math.random() * 1.5,
-        size: Math.random() * 2
-    });
+  stars.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    speed: Math.random() * 2 + 0.4,
+    size: Math.random() * 2 + 0.5
+  });
 }
 
-function drawStars() {
-    ctx.fillStyle = "white";
+function drawBackground() {
+  ctx.fillStyle = "#010409";
+  ctx.fillRect(0, 0, W, H);
 
-    stars.forEach(star => {
-        ctx.globalAlpha = 0.3 + Math.random() * 0.6;
-        ctx.fillRect(star.x, star.y, star.size, star.size);
+  stars.forEach(star => {
+    star.y += star.speed;
 
-        if (running) {
-            star.y += star.speed;
-
-            if (star.y > H) {
-                star.y = 0;
-                star.x = Math.random() * W;
-            }
-        }
-    });
-
-    ctx.globalAlpha = 1;
-}
-
-// Рисуем корабль
-function drawPlayer() {
-    if (player.invulnerable > 0 &&
-        Math.floor(player.invulnerable / 5) % 2 === 0) {
-        return;
+    if (star.y > H) {
+      star.y = 0;
+      star.x = Math.random() * W;
     }
 
-    ctx.save();
-    ctx.translate(player.x, player.y);
+    ctx.fillStyle = "#ffffff";
+    ctx.globalAlpha = 0.3 + Math.random() * 0.5;
 
-    ctx.fillStyle = "#00bfff";
-    ctx.beginPath();
-    ctx.moveTo(0, -20);
-    ctx.lineTo(-17, 15);
-    ctx.lineTo(-7, 10);
-    ctx.lineTo(0, 17);
-    ctx.lineTo(7, 10);
-    ctx.lineTo(17, 15);
-    ctx.closePath();
-    ctx.fill();
+    ctx.fillRect(
+      star.x,
+      star.y,
+      star.size,
+      star.size
+    );
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+function drawPlayer() {
+  ctx.save();
+
+  ctx.translate(
+    player.x + player.width / 2,
+    player.y + player.height / 2
+  );
+
+  ctx.fillStyle = "#58a6ff";
+
+  ctx.beginPath();
+  ctx.moveTo(0, -20);
+  ctx.lineTo(17, 15);
+  ctx.lineTo(0, 8);
+  ctx.lineTo(-17, 15);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(-3, -5, 6, 12);
+
+  ctx.fillStyle = "#ff8c42";
+  ctx.beginPath();
+  ctx.moveTo(-6, 15);
+  ctx.lineTo(0, 27 + Math.random() * 6);
+  ctx.lineTo(6, 15);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function shoot() {
+  const now = Date.now();
+
+  if (now - lastShot < 260) return;
+
+  lastShot = now;
+
+  bullets.push({
+    x: player.x + player.width / 2 - 3,
+    y: player.y,
+    width: 6,
+    height: 15,
+    speed: 8
+  });
+}
+
+function updateBullets() {
+  bullets.forEach(bullet => {
+    bullet.y -= bullet.speed;
+  });
+
+  bullets = bullets.filter(
+    bullet => bullet.y > -20
+  );
+}
+
+function drawBullets() {
+  ctx.fillStyle = "#58a6ff";
+
+  bullets.forEach(bullet => {
+    ctx.fillRect(
+      bullet.x,
+      bullet.y,
+      bullet.width,
+      bullet.height
+    );
 
     ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.moveTo(0, -12);
-    ctx.lineTo(-5, 5);
-    ctx.lineTo(5, 5);
-    ctx.fill();
+    ctx.fillRect(
+      bullet.x + 2,
+      bullet.y,
+      2,
+      8
+    );
 
-    ctx.fillStyle = "#ffb52e";
-    ctx.fillRect(-5, 15, 4, 8);
-    ctx.fillRect(2, 15, 4, 8);
-
-    ctx.restore();
+    ctx.fillStyle = "#58a6ff";
+  });
 }
 
-// Создание врагов
-function createEnemy() {
-    const x = 35 + Math.random() * (W - 70);
-    enemies.push({
-        x: x,
-        y: -30,
-        width: 28,
-        height: 25,
-        speed: 1.2 + wave * 0.2,
-        phase: Math.random() * 6,
-        color: ["#ff315b", "#ffae32", "#bd5cff"][Math.floor(Math.random() * 3)]
-    });
+function spawnEnemy() {
+  const type = Math.random();
+
+  enemies.push({
+    x: Math.random() * (W - 40) + 10,
+    y: -40,
+    width: 30,
+    height: 27,
+    speed: settings.enemySpeed + wave * 0.12,
+    color: type < 0.5 ? "#f85149" : "#d2a8ff",
+    points: type < 0.5 ? 100 : 200,
+    shootTimer: Math.random() * 100 + 50
+  });
 }
 
-function drawEnemy(enemy) {
+function drawEnemies() {
+  enemies.forEach(enemy => {
     ctx.save();
-    ctx.translate(enemy.x, enemy.y);
+
+    ctx.translate(
+      enemy.x + enemy.width / 2,
+      enemy.y + enemy.height / 2
+    );
 
     ctx.fillStyle = enemy.color;
 
     ctx.beginPath();
-    ctx.moveTo(0, 15);
-    ctx.lineTo(-14, -5);
-    ctx.lineTo(-8, -12);
-    ctx.lineTo(0, -5);
-    ctx.lineTo(8, -12);
-    ctx.lineTo(14, -5);
+    ctx.moveTo(0, -13);
+    ctx.lineTo(15, -3);
+    ctx.lineTo(12, 12);
+    ctx.lineTo(-12, 12);
+    ctx.lineTo(-15, -3);
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = "white";
-    ctx.fillRect(-7, -3, 4, 4);
-    ctx.fillRect(3, -3, 4, 4);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-8, -3, 5, 4);
+    ctx.fillRect(3, -3, 5, 4);
 
     ctx.restore();
-}
-
-// Стрельба
-function shoot() {
-    const now = Date.now();
-
-    if (now - lastShot < 260) return;
-
-    lastShot = now;
-
-    bullets.push({
-        x: player.x,
-        y: player.y - 20,
-        speed: 8
-    });
-}
-
-function updateBullets() {
-    bullets.forEach(bullet => {
-        bullet.y -= bullet.speed;
-    });
-
-    bullets = bullets.filter(b => b.y > 0);
+  });
 }
 
 function updateEnemies() {
-    enemyTimer++;
+  enemies.forEach(enemy => {
+    enemy.y += enemy.speed;
 
-    if (enemyTimer > Math.max(25, 85 - wave * 5)) {
-        createEnemy();
-        enemyTimer = 0;
+    enemy.shootTimer--;
+      if (enemy.shootTimer <= 0) {
+      enemyBullets.push({
+        x: enemy.x + enemy.width / 2 - 3,
+        y: enemy.y + enemy.height,
+        width: 6,
+        height: 12,
+        speed: 4 + wave * 0.2
+      });
+
+      enemy.shootTimer =
+        Math.random() * 100 + 80;
+    }
+  });
+
+  enemies = enemies.filter(enemy => {
+    if (enemy.y > H) {
+      loseLife();
+      return false;
     }
 
-    enemies.forEach(enemy => {
-        enemy.y += enemy.speed;
-        enemy.x += Math.sin(enemy.y * 0.025 + enemy.phase) * 1.3;
-    });
-
-    enemies = enemies.filter(enemy => enemy.y < H + 30);
+    return true;
+  });
 }
 
-// Проверка столкновений
-function collisions() {
-    bullets.forEach((bullet, bi) => {
-        enemies.forEach((enemy, ei) => {
-            if (
-                Math.abs(bullet.x - enemy.x) < 19 &&
-                Math.abs(bullet.y - enemy.y) < 19
-            ) {
-                bullets.splice(bi, 1);
-                enemies.splice(ei, 1);
-                score += 100;
+function updateEnemyBullets() {
+  enemyBullets.forEach(bullet => {
+    bullet.y += bullet.speed;
+  });
 
-                updateInfo();
-            }
-        });
+  enemyBullets = enemyBullets.filter(
+    bullet => bullet.y < H + 20
+  );
+}
+
+function drawEnemyBullets() {
+  ctx.fillStyle = "#ff7b72";
+
+  enemyBullets.forEach(bullet => {
+    ctx.fillRect(
+      bullet.x,
+      bullet.y,
+      bullet.width,
+      bullet.height
+    );
+  });
+}
+
+function collision(a, b) {
+  return (
+    a.x < b.x + b.width &&
+    a.x + a.width > b.x &&
+    a.y < b.y + b.height &&
+    a.y + a.height > b.y
+  );
+}
+
+function createExplosion(x, y, color) {
+  for (let i = 0; i < 12; i++) {
+    particles.push({
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.5) * 6,
+      life: 25,
+      color
     });
+  }
+}
 
-    if (player.invulnerable > 0) {
-        player.invulnerable--;
-        return;
+function updateParticles() {
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+  });
+
+  particles = particles.filter(p => p.life > 0);
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.globalAlpha = p.life / 25;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, 4, 4);
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+function checkCollisions() {
+  // Player bullets vs enemies
+
+  bullets.forEach((bullet, bi) => {
+    enemies.forEach((enemy, ei) => {
+      if (collision(bullet, enemy)) {
+        score += enemy.points;
+
+        createExplosion(
+          enemy.x + enemy.width / 2,
+          enemy.y + enemy.height / 2,
+          enemy.color
+        );
+
+        enemies.splice(ei, 1);
+        bullets.splice(bi, 1);
+
+        updateHUD();
+      }
+    });
+  });
+
+  enemyBullets.forEach((bullet, index) => {
+    if (collision(bullet, player)) {
+      enemyBullets.splice(index, 1);
+      loseLife();
     }
+  });
 
-    enemies.forEach((enemy, index) => {
-        if (
-            Math.abs(player.x - enemy.x) < 25 &&
-            Math.abs(player.y - enemy.y) < 25
-        ) {
-            enemies.splice(index, 1);
-            loseLife();
-        }
-    });
-
-    enemies = enemies.filter(enemy => {
-        if (enemy.y > H - 10) {
-            loseLife();
-            return false;
-        }
-        return true;
-    });
+  enemies.forEach((enemy, index) => {
+    if (collision(enemy, player)) {
+      enemies.splice(index, 1);
+      createExplosion(enemy.x, enemy.y, enemy.color);
+      loseLife();
+    }
+  });
 }
+
+let damageCooldown = 0;
 
 function loseLife() {
-    if (player.invulnerable > 0) return;
+  if (damageCooldown > 0 || !running) return;
 
-    lives--;
-    player.invulnerable = 100;
+  damageCooldown = 60;
+  lives--;
 
-    updateInfo();
+  updateHUD();
 
-    if (lives <= 0) {
-        endGame();
-    }
+  createExplosion(
+    player.x + player.width / 2,
+    player.y + player.height / 2,
+    "#58a6ff"
+  );
+
+  if (lives <= 0) {
+    endGame();
+  }
 }
 
-function updateInfo() {
-    document.getElementById("score").textContent = score;
-    document.getElementById("lives").textContent = lives;
-    document.getElementById("wave").textContent = wave;
+let waveKills = 0;
+
+function checkWave() {
+  if (enemies.length === 0 && frame > 30) {
+    if (waveKills >= settings.enemyCount * 4) {
+      wave++;
+      waveKills = 0;
+
+      settings.enemySpeed += 0.15;
+
+      setStatus("🌊 Волна " + wave);
+
+      updateHUD();
+    }
+  }
 }
 
-function updatePlayer() {
+function updateGame() {
+  if (!running) return;
 
-    if (keys["ArrowLeft"] || keys["a"] || keys["A"]) {
-        player.x -= player.speed;
-    }
+  frame++;
 
-    if (keys["ArrowRight"] || keys["d"] || keys["D"]) {
-        player.x += player.speed;
-    }
+  if (damageCooldown > 0) {
+    damageCooldown--;
+  }
 
-    player.x = Math.max(20, Math.min(W - 20, player.x));
+  if (keys.left) {
+    player.x -= player.speed;
+  }
 
-    // Автоматическая стрельба
+  if (keys.right) {
+    player.x += player.speed;
+  }
+
+  player.x = Math.max(
+    0,
+    Math.min(W - player.width, player.x)
+  );
+
+  if (keys.fire) {
     shoot();
-}
+  }
 
-// Главный игровой цикл
-function loop() {
-    if (!running) return;
-
-    ctx.clearRect(0, 0, W, H);
-
-    drawStars();
-
-    updatePlayer();
-    updateBullets();
-    updateEnemies();
-    collisions();
-
-    // Переход на следующую волну
-    if (score >= wave * 1000) {
-        wave++;
-        updateInfo();
+  if (frame % settings.spawnRate === 0) {
+    if (enemies.length < settings.enemyCount + wave) {
+      spawnEnemy();
     }
+  }
 
-    bullets.forEach(bullet => {
-        ctx.fillStyle = "#ffe66d";
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = "#ffe66d";
-        ctx.fillRect(bullet.x - 2, bullet.y, 4, 12);
-        ctx.shadowBlur = 0;
-    });
+  updateBullets();
+  updateEnemies();
+  updateEnemyBullets();
+  updateParticles();
 
-    enemies.forEach(drawEnemy);
-    drawPlayer();
+  checkCollisions();
+  checkWave();
 
-    if (running) {
-        animationId = requestAnimationFrame(loop);
-    }
+  waveKills = Math.floor(score / 100);
+    drawBackground();
+  drawParticles();
+  drawBullets();
+  drawEnemyBullets();
+  drawEnemies();
+  drawPlayer();
+
+  if (running) {
+    animationId = requestAnimationFrame(updateGame);
+  }
 }
-
-// Старт
+    
 function startGame() {
-    if (animationId) {
-        cancelAnimationFrame(animationId);
-    }
+  if (running) return;
 
-    score = 0;
-    lives = 3;
-    wave = 1;
+  score = 0;
+  lives = difficulties[difficulty].lives;
+  wave = 1;
+  frame = 0;
 
-    bullets = [];
-    enemies = [];
+  settings = { ...difficulties[difficulty] };
 
-    enemyTimer = 0;
-    lastShot = 0;
+  bullets = [];
+  enemyBullets = [];
+  enemies = [];
+  particles = [];
 
-    player.x = W / 2;
-    player.invulnerable = 0;
+  waveKills = 0;
+  damageCooldown = 0;
+  lastShot = 0;
 
-    keys = {};
+  player.x = W / 2 - player.width / 2;
 
-    gameOver = false;
-    running = true;
+  gameOver = false;
+  running = true;
 
-    updateInfo();
-    document.getElementById("start").textContent = "ПЕРЕЗАПУСТИТЬ";
+  document.getElementById("game-modal").style.display = "none";
 
-    loop();
+  startBtn.textContent = "ИГРА ИДЁТ";
+
+  setStatus("🚀 Уничтожай врагов!");
+
+  updateHUD();
+
+  cancelAnimationFrame(animationId);
+
+  updateGame();
 }
+
 
 function endGame() {
-    running = false;
-    gameOver = true;
+  running = false;
+  gameOver = true;
 
-    ctx.fillStyle = "rgba(0,0,0,0.75)";
-    ctx.fillRect(0, 0, W, H);
+  startBtn.textContent = "🔄 ИГРАТЬ СНОВА";
 
-    ctx.textAlign = "center";
+  setStatus("Игра окончена");
 
-    ctx.fillStyle = "#ff405d";
-    ctx.font = "bold 38px Arial";
-    ctx.fillText("GAME OVER", W / 2, H / 2 - 20);
+  document.getElementById("modal-title").textContent =
+    "💥 Игра окончена";
 
-    ctx.fillStyle = "white";
-    ctx.font = "20px Arial";
-    ctx.fillText("Очки: " + score, W / 2, H / 2 + 25);
+  document.getElementById("final-score").textContent =
+    "Ваш результат: " + score;
 
-    document.getElementById("start").textContent = "ИГРАТЬ СНОВА";
+  document.getElementById("game-modal").style.display =
+    "flex";
 }
 
-document.getElementById("start").addEventListener("click", startGame);
+document.addEventListener("keydown", event => {
+  if (
+    ["ArrowLeft", "ArrowRight", "Space"].includes(event.code)
+  ) {
+    event.preventDefault();
+  }
 
-// Клавиатура
-document.addEventListener("keydown", e => {
-    if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) {
-        e.preventDefault();
+  if (event.code === "ArrowLeft" || event.code === "KeyA") {
+    keys.left = true;
+  }
+
+  if (event.code === "ArrowRight" || event.code === "KeyD") {
+    keys.right = true;
+  }
+
+  if (event.code === "Space") {
+    keys.fire = true;
+  }
+});
+
+document.addEventListener("keyup", event => {
+  if (event.code === "ArrowLeft" || event.code === "KeyA") {
+    keys.left = false;
+  }
+
+  if (event.code === "ArrowRight" || event.code === "KeyD") {
+    keys.right = false;
+  }
+
+  if (event.code === "Space") {
+    keys.fire = false;
+  }
+});
+    
+function bindMobileButton(id, key) {
+  const button = document.getElementById(id);
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys[key] = true;
+  });
+
+  button.addEventListener("pointerup", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointerleave", () => {
+    keys[key] = false;
+  });
+
+  button.addEventListener("pointercancel", () => {
+    keys[key] = false;
+  });
+}
+
+bindMobileButton("left", "left");
+bindMobileButton("right", "right");
+bindMobileButton("fire", "fire");
+
+
+startBtn.addEventListener("click", startGame);
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA1Mh9Nq6sqKLrlcRJa2wGNf3NCOGWERls",
+  authDomain: ["minesweepers-9b975", "firebaseapp.com"].join("."),
+  projectId: "minesweepers-9b975",
+  storageBucket: ["minesweepers-9b975", "firebasestorage.app"].join("."),
+  messagingSenderId: "169554977023",
+  appId: "1:169554977023:web:c59a7c58718526226facca"
+};
+
+let db = null;
+let firebaseReady = false;
+
+async function initializeFirebase() {
+  try {
+    const appModule = await import(
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
+    );
+
+    const firestoreModule = await import(
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+    );
+
+    const app = appModule.initializeApp(firebaseConfig);
+
+    db = firestoreModule.getFirestore(app);
+
+    window.firestoreModule = firestoreModule;
+
+    firebaseReady = true;
+
+    setStatus("Firebase подключён");
+
+    loadLeaderboard();
+
+  } catch (error) {
+    console.error("Firebase error:", error);
+
+    setStatus("Firebase не подключён");
+    renderEmptyLeaderboard();
+  }
+}
+
+const difficultyButtons = document.querySelectorAll(
+  "#diff-controls button"
+);
+
+difficultyButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    if (running) return;
+
+    difficultyButtons.forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    difficulty = button.dataset.diff;
+
+    settings = difficulties[difficulty];
+
+    lives = settings.lives;
+
+    document.getElementById("lb-diff-label").textContent =
+      settings.name;
+
+    updateHUD();
+
+    loadLeaderboard();
+
+    setStatus("Сложность: " + settings.name);
+  });
+});
+
+function renderEmptyLeaderboard() {
+  document.getElementById("lb-body").innerHTML = `
+    <tr>
+      <td colspan="3" style="text-align:center;color:#8b949e">
+        Пока нет рекордов
+      </td>
+    </tr>
+  `;
+}
+
+async function loadLeaderboard() {
+  const tbody = document.getElementById("lb-body");
+
+  if (!firebaseReady || !db) {
+    renderEmptyLeaderboard();
+    return;
+  }
+
+  tbody.innerHTML = `
+    <tr>
+      <td colspan="3" style="text-align:center">
+        Загрузка...
+      </td>
+    </tr>
+  `;
+
+  try {
+    const {
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDocs
+    } = window.firestoreModule;
+
+    const scoresRef = collection(db, "galaga_scores");
+
+    const scoresQuery = query(
+      scoresRef,
+      where("difficulty", "==", difficulty),
+      orderBy("score", "desc"),
+      limit(10)
+    );
+
+    const snapshot = await getDocs(scoresQuery);
+
+    if (snapshot.empty) {
+      renderEmptyLeaderboard();
+      return;
     }
 
-    keys[e.key] = true;
-});
+    tbody.innerHTML = "";
 
-document.addEventListener("keyup", e => {
-    keys[e.key] = false;
-});
+    let position = 1;
 
-// Мобильное управление
-function bindButton(id, key) {
-    const button = document.getElementById(id);
+    snapshot.forEach(doc => {
+      const data = doc.data();
 
-    button.addEventListener("pointerdown", e => {
-        e.preventDefault();
-        keys[key] = true;
-        button.setPointerCapture(e.pointerId);
+      const tr = document.createElement("tr");
+
+      const rank = document.createElement("td");
+      rank.textContent = position++;
+
+      const name = document.createElement("td");
+      name.textContent = data.name || "Player";
+
+      const points = document.createElement("td");
+      points.textContent = Number(data.score) || 0;
+      points.className = "score-col";
+
+      tr.append(rank, name, points);
+      tbody.appendChild(tr);
     });
 
-    button.addEventListener("pointerup", e => {
-        keys[key] = false;
-    });
+  } catch (error) {
+    console.error("Leaderboard error:", error);
 
-    button.addEventListener("pointercancel", () => {
-        keys[key] = false;
-    });
-
-    button.addEventListener("lostpointercapture", () => {
-        keys[key] = false;
-    });
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3" style="text-align:center;color:#f85149">
+          Ошибка загрузки рейтинга
+        </td>
+      </tr>
+    `;
+  }
 }
 
-bindButton("left", "ArrowLeft");
-bindButton("right", "ArrowRight");
-bindButton("fire", " ");
+async function saveScore() {
+  const nameInput = document.getElementById("player-name");
 
-drawStars();
-drawPlayer();
+  const name = nameInput.value.trim();
+    if (!name) {
+    alert("Введите имя игрока!");
+    return;
+  }
+
+  if (!firebaseReady || !db) {
+    alert("Firebase пока не подключён.");
+    return;
+  }
+
+  const saveButton = document.getElementById("save-score-btn");
+
+  saveButton.disabled = true;
+  saveButton.textContent = "Сохранение...";
+
+  try {
+    const { collection, addDoc, serverTimestamp } =
+      window.firestoreModule;
+
+    await addDoc(collection(db, "galaga_scores"), {
+      name: name,
+      score: score,
+      difficulty: difficulty,
+      wave: wave,
+      createdAt: serverTimestamp()
+    });
+
+    document.getElementById("game-modal").style.display = "none";
+
+    setStatus("🏆 Результат сохранён!");
+
+    await loadLeaderboard();
+
+  } catch (error) {
+    console.error("Save error:", error);
+
+    alert("Не удалось сохранить результат.");
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Сохранить";
+  }
+}
+
+document.getElementById("save-score-btn")
+  .addEventListener("click", saveScore);
+
+document.getElementById("close-modal-btn")
+  .addEventListener("click", () => {
+    document.getElementById("game-modal").style.display =
+      "none";
+  });
+
+updateHUD();
+
+document.getElementById("lb-diff-label").textContent =
+  settings.name;
+
+renderEmptyLeaderboard();
+
+initializeFirebase();
+
+setStatus("Готов к запуску!");
 
 </script>
 </body>
