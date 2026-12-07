@@ -1245,25 +1245,20 @@ async function saveScore() {
       saveButton.textContent = "СОХРАНИТЬ";
     }
   }
+  } catch (error) {
+    console.error("Ошибка сохранения рекорда:", error);
+    alert("Не удалось сохранить рекорд. Попробуйте ещё раз.");
+
+  } finally {
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = "СОХРАНИТЬ";
+    }
+  }
 }
 
-
-    document.getElementById("game-modal").style.display = "none";
-
-setStatus("🏆 Результат сохранён!");
-
-await loadLeaderboard();
-
-} catch (error) {
-  console.error("Save error:", error);
-
-  alert("Не удалось сохранить результат.");
-
-} finally {
-  saveButton.disabled = false;
-  saveButton.textContent = "Сохранить";
-}
-}
+document.getElementById("save-score-btn")
+  .addEventListener("click", saveScore);
 
 document.getElementById("save-score-btn")
   .addEventListener("click", saveScore);
