@@ -256,6 +256,89 @@ tr:last-child td {
     font-size: 10px;
   }
 }
+  
+/* DESKTOP LAYOUT */
+
+@media (min-width: 850px) {
+  body {
+    align-items: center;
+    padding: 25px;
+  }
+
+  .game {
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: minmax(400px, 640px) minmax(280px, 360px);
+    gap: 12px 24px;
+    align-items: start;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+  }
+
+  .subtitle {
+    grid-column: 1 / -1;
+  }
+
+  #canvas {
+    grid-column: 1;
+    grid-row: 3 / 10;
+    width: 100%;
+    align-self: stretch;
+  }
+
+  #diff-controls {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .hud {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+  }
+
+  #start {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+  }
+
+  .mobile-controls {
+    grid-column: 2;
+    grid-row: 6;
+    margin: 0;
+  }
+
+  .hint {
+    grid-column: 2;
+    grid-row: 7;
+  }
+
+  .leaderboard {
+    grid-column: 2;
+    grid-row: 8;
+    margin: 0;
+  }
+
+  .status {
+    grid-column: 2;
+    grid-row: 9;
+  }
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 849px) {
+  .game {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+  }
+}
+
 </style>
 </head>
 
