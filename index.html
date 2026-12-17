@@ -503,6 +503,8 @@ let frame = 0;
 let keys = {
   left: false,
   right: false,
+  up: false,
+  down: false,
   fire: false
 };
 
@@ -902,6 +904,14 @@ function updateGame() {
     Math.min(W - player.width, player.x)
   );
 
+  if (keys.left) player.x -= player.speed;
+if (keys.right) player.x += player.speed;
+if (keys.up) player.y -= player.speed;
+if (keys.down) player.y += player.speed;
+
+player.x = Math.max(0, Math.min(W - player.width, player.x));
+player.y = Math.max(H * 0.25, Math.min(H - player.height - 15, player.y));
+
 shoot();
 
   if (frame % settings.spawnRate === 0) {
@@ -931,6 +941,9 @@ shoot();
     
 function startGame() {
   if (running) return;
+
+  player.x = W / 2 - player.width / 2;
+  player.y = H - 75;
 
   score = 0;
   lives = difficulties[difficulty].lives;
