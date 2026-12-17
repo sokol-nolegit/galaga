@@ -491,6 +491,57 @@ let bullets = [];
 let enemyBullets = [];
 let enemies = [];
 let particles = [];
+let obstacles = [];
+
+function spawnObstacle() {
+  const isWreck = Math.random() < 0.65;
+  const width = isWreck ? 42 : 75;
+  const height = isWreck ? 32 : 16;
+
+  obstacles.push({
+    x: Math.random() * (W - width - 20) + 10,
+    y: -50,
+    width: width,
+    height: height,
+    speed: settings.enemySpeed * 0.65,
+    type: isWreck ? "wreck" : "wall",
+    hp: isWreck ? 3 : 2
+  });
+}
+
+function updateObstacles() {
+  obstacles.forEach(obs => {
+    obs.y += obs.speed;
+  });
+  obstacles = obstacles.filter(obs => obs.y < H + 60);
+}
+
+function drawObstacles() {
+  obstacles.forEach(obs => {
+    ctx.save();
+    if (obs.type === "wall") {
+      ctx.fillStyle = "#30363d";
+      ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+      ctx.strokeStyle = "#8b949e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(obs.x, obs.y, obs.width, obs.height);
+    } else {
+      ctx.translate(obs.x + obs.width / 2, obs.y + obs.height / 2);
+      ctx.rotate(0.25);
+      ctx.fillStyle = obs.hp === 1 ? "#6e7681" : "#484f58";
+      ctx.beginPath();
+      ctx.moveTo(0, -14);
+      ctx.lineTo(18, 12);
+      ctx.lineTo(-16, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#f85149";
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+
 
 let score = 0;
 let lives = settings.lives;
@@ -781,6 +832,44 @@ function drawParticles() {
 
 function checkCollisions() {
   for (let bi = bullets.length - 1; bi >= 0; bi--) {
+    for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+      if (collision(bullets[bi], obstacles[oi])) {
+        const obs = obstacles[oi];
+        bullets.splice(bi, 1);
+
+        if (obs.type === "wreck") {
+          obs.hp--;
+          createExplosion(obs.x + obs.width / 2, obs.y + obs.height / 2, "#8b949e");
+          if (obs.hp <= 0) {
+            score += 50;
+            updateHUD();
+            obstacles.splice(oi, 1);
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  for (let bi = enemyBullets.length - 1; bi >= 0; bi--) {
+    for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+      if (collision(enemyBullets[bi], obstacles[oi])) {
+        enemyBullets.splice(bi, 1);
+        break;
+      }
+    }
+  }
+
+  for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+    if (!running) return;
+    if (collision(obstacles[oi], player)) {
+      const obs = obstacles[oi];
+      createExplosion(obs.x + obs.width / 2, obs.y + obs.height / 2, "#ff7b72");
+      if (obs.type === "wreck") obstacles.splice(oi, 1);
+      loseLife();
+    }
+  }
+  for (let bi = bullets.length - 1; bi >= 0; bi--) {
     for (let ei = enemies.length - 1; ei >= 0; ei--) {
       const bullet = bullets[bi];
       const enemy = enemies[ei];
@@ -914,6 +1003,14 @@ player.y = Math.max(H * 0.25, Math.min(H - player.height - 15, player.y));
 
 shoot();
 
+if (frame % 210 === 0 && obstacles.length < 4) {
+  spawnObstacle();
+}
+
+updateObstacles();
+drawObstacles();
+
+
   if (frame % settings.spawnRate === 0) {
     if (enemies.length < settings.enemyCount + wave) {
       spawnEnemy();
@@ -940,6 +1037,7 @@ shoot();
 }
     
 function startGame() {
+  obstacles = [];
   if (running) return;
 
   player.x = W / 2 - player.width / 2;
@@ -1083,7 +1181,7 @@ function bindMobileButton(id, key) {
 
 bindMobileButton("left", "left");
 bindMobileButton("right", "right");
-// bindMobileButton("fire", "fire"); не нужно, т.к. теперь автострельба
+bindMobileButton("fire", "fire");
 
 
 startBtn.addEventListener("click", startGame);
