@@ -125,17 +125,15 @@ button.active {
   background: #2ea043;
 }
 
-<div class="mobile-controls" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 240px; margin: 12px auto 0;">
-    <div></div>
-    <button id="up">▲</button>
-    <div></div>
-    <button id="left">◀</button>
-    <button id="down">▼</button>
-    <button id="right">▶</button>
-  </div>
+.mobile-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 240px;
+  margin: 12px auto 0;
+}
 
 .mobile-controls button {
-  flex: 1;
   font-size: 20px;
   padding: 15px;
   touch-action: none;
@@ -259,9 +257,8 @@ tr:last-child td {
     font-size: 10px;
   }
 }
-  
-/* DESKTOP LAYOUT */
 
+/* DESKTOP LAYOUT */
 @media (min-width: 850px) {
   body {
     align-items: center;
@@ -276,11 +273,7 @@ tr:last-child td {
     align-items: start;
   }
 
-  h1 {
-    grid-column: 1 / -1;
-  }
-
-  .subtitle {
+  h1, .subtitle {
     grid-column: 1 / -1;
   }
 
@@ -291,49 +284,16 @@ tr:last-child td {
     align-self: stretch;
   }
 
-  #diff-controls {
-    grid-column: 2;
-    grid-row: 3;
-    margin: 0;
-  }
-
-  .hud {
-    grid-column: 2;
-    grid-row: 4;
-    margin: 0;
-  }
-
-  #start {
-    grid-column: 2;
-    grid-row: 5;
-    margin: 0;
-  }
-
-  .mobile-controls {
-    grid-column: 2;
-    grid-row: 6;
-    margin: 0;
-  }
-
-  .hint {
-    grid-column: 2;
-    grid-row: 7;
-  }
-
-  .leaderboard {
-    grid-column: 2;
-    grid-row: 8;
-    margin: 0;
-  }
-
-  .status {
-    grid-column: 2;
-    grid-row: 9;
-  }
+  #diff-controls { grid-column: 2; grid-row: 3; margin: 0; }
+  .hud { grid-column: 2; grid-row: 4; margin: 0; }
+  #start { grid-column: 2; grid-row: 5; margin: 0; }
+  .mobile-controls { grid-column: 2; grid-row: 6; margin: 0 auto; }
+  .hint { grid-column: 2; grid-row: 7; }
+  .leaderboard { grid-column: 2; grid-row: 8; margin: 0; }
+  .status { grid-column: 2; grid-row: 9; }
 }
 
 /* MOBILE LAYOUT */
-
 @media (max-width: 849px) {
   .game {
     display: flex;
@@ -341,7 +301,6 @@ tr:last-child td {
     max-width: 520px;
   }
 }
-
 </style>
 </head>
 
@@ -352,37 +311,31 @@ tr:last-child td {
   <h1>🚀 GALAGA</h1>
   <div class="subtitle">To infinity and beyond!</div>
   <div class="controls" id="diff-controls">
-    <button class="active" data-diff="easy">
-      Новичок
-    </button>
-    <button data-diff="medium">
-      Любитель
-    </button>
-    <button data-diff="hard">
-      Профи
-    </button>
+    <button class="active" data-diff="easy">Новичок</button>
+    <button data-diff="medium">Любитель</button>
+    <button data-diff="hard">Профи</button>
   </div>
 
   <div class="hud">
     <div>⭐ Очки<br><strong id="score">0</strong></div>
-    <div>❤️ Жизни<br><strong id="lives">5</strong></div>
+    <div>❤️ Жизни<br><strong id="lives">3</strong></div>
     <div>🌊 Волна<br><strong id="wave">1</strong></div>
   </div>
 
   <canvas id="canvas" width="480" height="640"></canvas>
 
-  <button class="main-button" id="start">
-    🚀 НАЧАТЬ ИГРУ
-  </button>
+  <button class="main-button" id="start">🚀 НАЧАТЬ ИГРУ</button>
 
   <div class="mobile-controls">
+    <div></div>
+    <button id="up">▲</button>
+    <div></div>
     <button id="left">◀</button>
+    <button id="down">▼</button>
     <button id="right">▶</button>
   </div>
 
- <div class="hint">
-    Стрелки или WASD — движение
-  </div>
+  <div class="hint">Стрелки или WASD — движение</div>
 
   <div class="leaderboard">
     <h2>
@@ -398,42 +351,26 @@ tr:last-child td {
           <th style="text-align:right">Очки</th>
         </tr>
       </thead>
-
       <tbody id="lb-body">
         <tr>
-          <td colspan="3" style="text-align:center;color:#8b949e">
-            Загрузка...
-          </td>
+          <td colspan="3" style="text-align:center;color:#8b949e">Загрузка...</td>
         </tr>
       </tbody>
     </table>
   </div>
+
+  <div class="status" id="status"></div>
 
 </div>
 
 <div class="modal-backdrop" id="game-modal">
   <div class="modal">
     <h3 id="modal-title">🎮 Игра окончена</h3>
-
-    <p id="final-score">
-      Очки: 0
-    </p>
-
-    <input
-      type="text"
-      id="player-name"
-      maxlength="20"
-      placeholder="Ваш ник"
-    >
-
+    <p id="final-score">Очки: 0</p>
+    <input type="text" id="player-name" maxlength="20" placeholder="Ваш ник">
     <div class="modal-actions">
-      <button class="active" id="save-score-btn">
-        Сохранить
-      </button>
-
-      <button id="close-modal-btn">
-        Закрыть
-      </button>
+      <button class="active" id="save-score-btn">Сохранить</button>
+      <button id="close-modal-btn">Закрыть</button>
     </div>
   </div>
 </div>
@@ -451,29 +388,9 @@ const waveEl = document.getElementById("wave");
 const startBtn = document.getElementById("start");
 
 const difficulties = {
-  easy: {
-    name: "Новичок",
-    lives: 3,
-    enemySpeed: 1,
-    spawnRate: 85,
-    enemyCount: 4
-  },
-
-  medium: {
-    name: "Любитель",
-    lives: 2,
-    enemySpeed: 1.6,
-    spawnRate: 65,
-    enemyCount: 5
-  },
-
-  hard: {
-    name: "Профи",
-    lives: 1,
-    enemySpeed: 2.5,
-    spawnRate: 45,
-    enemyCount: 10
-  }
+  easy: { name: "Новичок", lives: 3, enemySpeed: 1, spawnRate: 85, enemyCount: 4 },
+  medium: { name: "Любитель", lives: 2, enemySpeed: 1.6, spawnRate: 65, enemyCount: 5 },
+  hard: { name: "Профи", lives: 1, enemySpeed: 2.5, spawnRate: 45, enemyCount: 10 }
 };
 
 let difficulty = "easy";
@@ -492,6 +409,123 @@ let enemyBullets = [];
 let enemies = [];
 let particles = [];
 let obstacles = [];
+
+let score = 0;
+let lives = settings.lives;
+let wave = 1;
+let waveKills = 0;
+let damageCooldown = 0;
+
+let running = false;
+let gameOver = false;
+let frame = 0;
+
+let keys = {
+  left: false,
+  right: false,
+  up: false,
+  down: false,
+  fire: false
+};
+
+let lastShot = 0;
+let animationId = null;
+
+function updateHUD() {
+  scoreEl.textContent = score;
+  livesEl.textContent = lives;
+  waveEl.textContent = wave;
+}
+
+function setStatus(message) {
+  const statusElement = document.getElementById("status");
+  if (statusElement) statusElement.textContent = message;
+}
+
+const stars = [];
+for (let i = 0; i < 90; i++) {
+  stars.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    speed: Math.random() * 2 + 0.4,
+    size: Math.random() * 2 + 0.5
+  });
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#010409";
+  ctx.fillRect(0, 0, W, H);
+
+  stars.forEach(star => {
+    star.y += star.speed;
+    if (star.y > H) {
+      star.y = 0;
+      star.x = Math.random() * W;
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.globalAlpha = 0.3 + Math.random() * 0.5;
+    ctx.fillRect(star.x, star.y, star.size, star.size);
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+function drawPlayer() {
+  ctx.save();
+  ctx.translate(player.x + player.width / 2, player.y + player.height / 2);
+
+  ctx.fillStyle = "#58a6ff";
+  ctx.beginPath();
+  ctx.moveTo(0, -20);
+  ctx.lineTo(17, 15);
+  ctx.lineTo(0, 8);
+  ctx.lineTo(-17, 15);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(-3, -5, 6, 12);
+
+  ctx.fillStyle = "#ff8c42";
+  ctx.beginPath();
+  ctx.moveTo(-6, 15);
+  ctx.lineTo(0, 27 + Math.random() * 6);
+  ctx.lineTo(6, 15);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function shoot() {
+  const now = Date.now();
+  if (now - lastShot < 260) return;
+  lastShot = now;
+
+  bullets.push({
+    x: player.x + player.width / 2 - 3,
+    y: player.y,
+    width: 6,
+    height: 15,
+    speed: 8
+  });
+}
+
+function updateBullets() {
+  bullets.forEach(bullet => {
+    bullet.y -= bullet.speed;
+  });
+  bullets = bullets.filter(bullet => bullet.y > -20);
+}
+
+function drawBullets() {
+  bullets.forEach(bullet => {
+    ctx.fillStyle = "#58a6ff";
+    ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(bullet.x + 2, bullet.y, 2, 8);
+  });
+}
 
 function spawnObstacle() {
   const isWreck = Math.random() < 0.65;
@@ -542,160 +576,8 @@ function drawObstacles() {
   });
 }
 
-
-let score = 0;
-let lives = settings.lives;
-let wave = 1;
-
-let running = false;
-let gameOver = false;
-let frame = 0;
-
-let keys = {
-  left: false,
-  right: false,
-  up: false,
-  down: false,
-  fire: false
-};
-
-let lastShot = 0;
-let animationId = null;
-
-function updateHUD() {
-  scoreEl.textContent = score;
-  livesEl.textContent = lives;
-  waveEl.textContent = wave;
-}
-
-function setStatus(message) {
-  const statusElement = document.getElementById("status");
-
-  if (statusElement) {
-    statusElement.textContent = message;
-  }
-}
-
-const stars = [];
-
-for (let i = 0; i < 90; i++) {
-  stars.push({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    speed: Math.random() * 2 + 0.4,
-    size: Math.random() * 2 + 0.5
-  });
-}
-
-function drawBackground() {
-  ctx.fillStyle = "#010409";
-  ctx.fillRect(0, 0, W, H);
-
-  stars.forEach(star => {
-    star.y += star.speed;
-
-    if (star.y > H) {
-      star.y = 0;
-      star.x = Math.random() * W;
-    }
-
-    ctx.fillStyle = "#ffffff";
-    ctx.globalAlpha = 0.3 + Math.random() * 0.5;
-
-    ctx.fillRect(
-      star.x,
-      star.y,
-      star.size,
-      star.size
-    );
-  });
-
-  ctx.globalAlpha = 1;
-}
-
-function drawPlayer() {
-  ctx.save();
-
-  ctx.translate(
-    player.x + player.width / 2,
-    player.y + player.height / 2
-  );
-
-  ctx.fillStyle = "#58a6ff";
-
-  ctx.beginPath();
-  ctx.moveTo(0, -20);
-  ctx.lineTo(17, 15);
-  ctx.lineTo(0, 8);
-  ctx.lineTo(-17, 15);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(-3, -5, 6, 12);
-
-  ctx.fillStyle = "#ff8c42";
-  ctx.beginPath();
-  ctx.moveTo(-6, 15);
-  ctx.lineTo(0, 27 + Math.random() * 6);
-  ctx.lineTo(6, 15);
-  ctx.fill();
-
-  ctx.restore();
-}
-
-function shoot() {
-  const now = Date.now();
-
-  if (now - lastShot < 260) return;
-
-  lastShot = now;
-
-  bullets.push({
-    x: player.x + player.width / 2 - 3,
-    y: player.y,
-    width: 6,
-    height: 15,
-    speed: 8
-  });
-}
-
-function updateBullets() {
-  bullets.forEach(bullet => {
-    bullet.y -= bullet.speed;
-  });
-
-  bullets = bullets.filter(
-    bullet => bullet.y > -20
-  );
-}
-
-function drawBullets() {
-  ctx.fillStyle = "#58a6ff";
-
-  bullets.forEach(bullet => {
-    ctx.fillRect(
-      bullet.x,
-      bullet.y,
-      bullet.width,
-      bullet.height
-    );
-
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(
-      bullet.x + 2,
-      bullet.y,
-      2,
-      8
-    );
-
-    ctx.fillStyle = "#58a6ff";
-  });
-}
-
 function spawnEnemy() {
   const type = Math.random();
-
   enemies.push({
     x: Math.random() * (W - 40) + 10,
     y: -40,
@@ -711,14 +593,9 @@ function spawnEnemy() {
 function drawEnemies() {
   enemies.forEach(enemy => {
     ctx.save();
-
-    ctx.translate(
-      enemy.x + enemy.width / 2,
-      enemy.y + enemy.height / 2
-    );
+    ctx.translate(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
 
     ctx.fillStyle = enemy.color;
-
     ctx.beginPath();
     ctx.moveTo(0, -13);
     ctx.lineTo(15, -3);
@@ -739,9 +616,8 @@ function drawEnemies() {
 function updateEnemies() {
   enemies.forEach(enemy => {
     enemy.y += enemy.speed;
-
-    enemy.shootTimer-= 0.5;
-      if (enemy.shootTimer <= 0) {
+    enemy.shootTimer -= 0.5;
+    if (enemy.shootTimer <= 0) {
       enemyBullets.push({
         x: enemy.x + enemy.width / 2 - 3,
         y: enemy.y + enemy.height,
@@ -749,9 +625,7 @@ function updateEnemies() {
         height: 12,
         speed: 2.5 + wave * 0.4
       });
-
-      enemy.shootTimer =
-        Math.random() * 100 + 80;
+      enemy.shootTimer = Math.random() * 100 + 80;
     }
   });
 
@@ -760,7 +634,6 @@ function updateEnemies() {
       loseLife();
       return false;
     }
-
     return true;
   });
 }
@@ -769,22 +642,13 @@ function updateEnemyBullets() {
   enemyBullets.forEach(bullet => {
     bullet.y += bullet.speed;
   });
-
-  enemyBullets = enemyBullets.filter(
-    bullet => bullet.y < H + 20
-  );
+  enemyBullets = enemyBullets.filter(bullet => bullet.y < H + 20);
 }
 
 function drawEnemyBullets() {
   ctx.fillStyle = "#ff7b72";
-
   enemyBullets.forEach(bullet => {
-    ctx.fillRect(
-      bullet.x,
-      bullet.y,
-      bullet.width,
-      bullet.height
-    );
+    ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
   });
 }
 
@@ -816,7 +680,6 @@ function updateParticles() {
     p.y += p.vy;
     p.life--;
   });
-
   particles = particles.filter(p => p.life > 0);
 }
 
@@ -826,7 +689,6 @@ function drawParticles() {
     ctx.fillStyle = p.color;
     ctx.fillRect(p.x, p.y, 4, 4);
   });
-
   ctx.globalAlpha = 1;
 }
 
@@ -869,6 +731,7 @@ function checkCollisions() {
       loseLife();
     }
   }
+
   for (let bi = bullets.length - 1; bi >= 0; bi--) {
     for (let ei = enemies.length - 1; ei >= 0; ei--) {
       const bullet = bullets[bi];
@@ -886,7 +749,6 @@ function checkCollisions() {
 
         enemies.splice(ei, 1);
         bullets.splice(bi, 1);
-
         updateHUD();
         break;
       }
@@ -895,7 +757,6 @@ function checkCollisions() {
 
   for (let i = enemyBullets.length - 1; i >= 0; i--) {
     if (!running) return;
-
     if (collision(enemyBullets[i], player)) {
       enemyBullets.splice(i, 1);
       loseLife();
@@ -904,10 +765,8 @@ function checkCollisions() {
 
   for (let i = enemies.length - 1; i >= 0; i--) {
     if (!running) return;
-
     if (collision(enemies[i], player)) {
       const enemy = enemies[i];
-
       createExplosion(enemy.x, enemy.y, enemy.color);
       enemies.splice(i, 1);
       loseLife();
@@ -915,29 +774,11 @@ function checkCollisions() {
   }
 }
 
-  enemyBullets.forEach((bullet, index) => {
-    if (collision(bullet, player)) {
-      enemyBullets.splice(index, 1);
-      loseLife();
-    }
-  });
-
-  enemies.forEach((enemy, index) => {
-    if (collision(enemy, player)) {
-      enemies.splice(index, 1);
-      createExplosion(enemy.x, enemy.y, enemy.color);
-      loseLife();
-    }
-  });
-
-let damageCooldown = 0;
-
 function loseLife() {
   if (damageCooldown > 0 || !running) return;
 
   damageCooldown = 60;
   lives--;
-
   updateHUD();
 
   createExplosion(
@@ -951,21 +792,14 @@ function loseLife() {
   }
 }
 
-let waveKills = 0;
-
 function checkWave() {
   if (!running) return;
 
   if (waveKills >= settings.enemyCount * 4) {
     wave++;
     waveKills = 0;
-
     settings.enemySpeed += 0.15;
-    settings.spawnRate = Math.max(
-      20,
-      settings.spawnRate - 3
-    );
-
+    settings.spawnRate = Math.max(20, settings.spawnRate - 3);
     setStatus("🌊 Волна " + wave);
     updateHUD();
   }
@@ -975,299 +809,152 @@ function updateGame() {
   if (!running) return;
 
   frame++;
-
-  if (damageCooldown > 0) {
-    damageCooldown--;
-  }
-
-  if (keys.left) {
-    player.x -= player.speed;
-  }
-
-  if (keys.right) {
-    player.x += player.speed;
-  }
-
-  player.x = Math.max(
-    0,
-    Math.min(W - player.width, player.x)
-  );
+  if (damageCooldown > 0) damageCooldown--;
 
   if (keys.left) player.x -= player.speed;
-if (keys.right) player.x += player.speed;
-if (keys.up) player.y -= player.speed;
-if (keys.down) player.y += player.speed;
+  if (keys.right) player.x += player.speed;
+  if (keys.up) player.y -= player.speed;
+  if (keys.down) player.y += player.speed;
 
-player.x = Math.max(0, Math.min(W - player.width, player.x));
-player.y = Math.max(H * 0.25, Math.min(H - player.height - 15, player.y));
+  player.x = Math.max(0, Math.min(W - player.width, player.x));
+  player.y = Math.max(H * 0.25, Math.min(H - player.height - 15, player.y));
 
-shoot();
+  shoot();
 
-if (frame % 210 === 0 && obstacles.length < 4) {
-  spawnObstacle();
-}
-
-updateObstacles();
-drawObstacles();
-
+  if (frame % 210 === 0 && obstacles.length < 4) {
+    spawnObstacle();
+  }
 
   if (frame % settings.spawnRate === 0) {
-    if (enemies.length < settings.enemyCount + wave) {
-      spawnEnemy();
-    }
-  }
-
-  updateBullets();
-  updateEnemies();
-  updateEnemyBullets();
-  updateParticles();
-
-  checkCollisions();
-  checkWave();
-  drawBackground();
-  drawParticles();
-  drawBullets();
-  drawEnemyBullets();
-  drawEnemies();
-  drawPlayer();
-
-  if (running) {
-    animationId = requestAnimationFrame(updateGame);
-  }
+  if (enemies.length < settings.enemyCount + wave) {
+spawnEnemy();
 }
-    
+}
+updateBullets();
+updateEnemies();
+updateEnemyBullets();
+updateObstacles();
+updateParticles();
+checkCollisions();
+checkWave();
+drawBackground();
+drawParticles();
+drawObstacles();
+drawBullets();
+drawEnemyBullets();
+drawEnemies();
+drawPlayer();
+if (running) {
+animationId = requestAnimationFrame(updateGame);
+}
+}
 function startGame() {
-  obstacles = [];
-  if (running) return;
-
-  player.x = W / 2 - player.width / 2;
-  player.y = H - 75;
-
-  score = 0;
-  lives = difficulties[difficulty].lives;
-  wave = 1;
-  frame = 0;
-
-  settings = { ...difficulties[difficulty] };
-
-  bullets = [];
-  enemyBullets = [];
-  enemies = [];
-  particles = [];
-
-  waveKills = 0;
-  damageCooldown = 0;
-  lastShot = 0;
-
-  player.x = W / 2 - player.width / 2;
-
-  gameOver = false;
-  running = true;
-
-  document.getElementById("game-modal").style.display = "none";
-
-  startBtn.textContent = "ИГРА ИДЁТ";
-
-  setStatus("🚀 Уничтожай врагов!");
-
-  updateHUD();
-
-  cancelAnimationFrame(animationId);
-
-  updateGame();
+if (running) return;
+score = 0;
+lives = difficulties[difficulty].lives;
+wave = 1;
+frame = 0;
+settings = { ...difficulties[difficulty] };
+bullets = [];
+enemyBullets = [];
+enemies = [];
+particles = [];
+obstacles = [];
+waveKills = 0;
+damageCooldown = 0;
+lastShot = 0;
+player.x = W / 2 - player.width / 2;
+player.y = H - 75;
+gameOver = false;
+running = true;
+document.getElementById("game-modal").style.display = "none";
+startBtn.textContent = "ИГРА ИДЁТ";
+setStatus("🚀 Уничтожай врагов!");
+updateHUD();
+cancelAnimationFrame(animationId);
+updateGame();
 }
-
-
 function endGame() {
-  running = false;
-  gameOver = true;
-
-  startBtn.textContent = "🔄 ИГРАТЬ СНОВА";
-
-  setStatus("Игра окончена");
-
-  document.getElementById("modal-title").textContent =
-    "💥 Игра окончена";
-
-  document.getElementById("final-score").textContent =
-    "Ваш результат: " + score;
-
-  document.getElementById("game-modal").style.display =
-    "flex";
+running = false;
+gameOver = true;
+startBtn.textContent = "🔄 ИГРАТЬ СНОВА";
+setStatus("Игра окончена");
+document.getElementById("modal-title").textContent = "💥 Игра окончена";
+document.getElementById("final-score").textContent = "Ваш результат: " + score;
+document.getElementById("game-modal").style.display = "flex";
 }
-
 document.addEventListener("keydown", event => {
-  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) {
-    event.preventDefault();
-  }
-  if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = true;
-  if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = true;
-  if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = true;
-  if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = true;
-  if (event.code === "Space") keys.fire = true;
+if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) {
+event.preventDefault();
+}
+if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = true;
+if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = true;
+if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = true;
+if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = true;
+if (event.code === "Space") keys.fire = true;
 });
-
 document.addEventListener("keyup", event => {
-  if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = false;
-  if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = false;
-  if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = false;
-  if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = false;
-  if (event.code === "Space") keys.fire = false;
+if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = false;
+if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = false;
+if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = false;
+if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = false;
+if (event.code === "Space") keys.fire = false;
 });
-
 window.addEventListener("blur", () => {
-  keys.left = false;
-  keys.right = false;
-  keys.up = false;
-  keys.down = false;
-  keys.fire = false;
+keys.left = false;
+keys.right = false;
+keys.up = false;
+keys.down = false;
+keys.fire = false;
 });
-
+function bindMobileButton(id, key) {
+const button = document.getElementById(id);
+if (!button) return;
+button.addEventListener("touchstart", event => {
+event.preventDefault();
+keys[key] = true;
+});
+button.addEventListener("touchend", event => {
+event.preventDefault();
+keys[key] = false;
+});
+button.addEventListener("mousedown", () => { keys[key] = true; });
+button.addEventListener("mouseup", () => { keys[key] = false; });
+button.addEventListener("mouseleave", () => { keys[key] = false; });
+}
 bindMobileButton("left", "left");
 bindMobileButton("right", "right");
 bindMobileButton("up", "up");
 bindMobileButton("down", "down");
-
-document.addEventListener("keyup", event => {
-  if (event.code === "ArrowLeft" || event.code === "KeyA") {
-    keys.left = false;
-  }
-
-  if (event.code === "ArrowRight" || event.code === "KeyD") {
-    keys.right = false;
-  }
-
-  if (event.code === "Space") {
-    keys.fire = false;
-  }
-});
-  
-window.addEventListener("blur", () => {
-  keys.left = false;
-  keys.right = false;
-  keys.fire = false;
-});
-
-function bindMobileButton(id, key) {
-  const button = document.getElementById(id);
-
-  if (!button) {
-    console.warn("Mobile button not found:", id);
-    return;
-  }
-
-  button.addEventListener("touchstart", (event) => {
-    event.preventDefault();
-    keys[key] = true;
-  });
-
-  button.addEventListener("touchend", (event) => {
-    event.preventDefault();
-    keys[key] = false;
-  });
-
-  button.addEventListener("mousedown", () => {
-    keys[key] = true;
-  });
-
-  button.addEventListener("mouseup", () => {
-    keys[key] = false;
-  });
-
-  button.addEventListener("mouseleave", () => {
-    keys[key] = false;
-  });
-}
-
-bindMobileButton("left", "left");
-bindMobileButton("right", "right");
-bindMobileButton("fire", "fire");
-
-
 startBtn.addEventListener("click", startGame);
-
 const firebaseConfig = {
-    apiKey: "AIzaSyA1guQYfzmz5iC-uD1PYvdOyGm617SC5iM",
-    authDomain: "galagas.firebaseapp.com",
-    projectId: "galagas",
-    storageBucket: "galagas.firebasestorage.app",
-    messagingSenderId: "606682370096",
-    appId: "1:606682370096:web:46fc26300a440f9d8d1df5",
+apiKey: "AIzaSyA1guQYfzmz5iC-uD1PYvdOyGm617SC5iM",
+authDomain: "galagas.firebaseapp.com",
+projectId: "galagas",
+storageBucket: "galagas.firebasestorage.app",
+messagingSenderId: "606682370096",
+appId: "1:606682370096:web:46fc26300a440f9d8d1df5"
 };
-
 let db = null;
 let firebaseReady = false;
-
-
 async function initializeFirebase() {
-  try {
-    const appModule = await import(
-      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"
-    );
-
-    const firestoreModule = await import(
-      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-    );
-
-    const authModule = await import(
-      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"
-    );
-
-    const app = appModule.initializeApp(firebaseConfig);
-
-    const auth = authModule.getAuth(app);
-    window.firebaseAuth = auth;
-    await authModule.signInAnonymously(auth);
-
-    db = firestoreModule.getFirestore(app);
-
-    window.firestoreModule = firestoreModule;
-
-    firebaseReady = true;
-
-    setStatus("");
-    loadLeaderboard();
-
-  } catch (error) {
-    console.error("Firebase error:", error);
-
-    setStatus("Firebase не подключён.");
-    renderEmptyLeaderboard();
-  }
-}
-
-
-const difficultyButtons = document.querySelectorAll(
-  "#diff-controls button"
-);
-
-difficultyButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    if (running) return;
-
-    difficultyButtons.forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    difficulty = button.dataset.diff;
-
-    settings = difficulties[difficulty];
-
-    lives = settings.lives;
-
-    document.getElementById("lb-diff-label").textContent =
-      settings.name;
-
-    updateHUD();
-
-    loadLeaderboard();
-
-    setStatus("Сложность: " + settings.name);
-  });
-});
-
+try {
+const appModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+const firestoreModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+const authModule = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+const app = appModule.initializeApp(firebaseConfig);
+const auth = authModule.getAuth(app);
+window.firebaseAuth = auth;
+await authModule.signInAnonymously(auth);
+db = firestoreModule.getFirestore(app);
+window.firestoreModule = firestoreModule;
+firebaseReady = true;
+setStatus("");
+loadLeaderboard();
+} catch (error) {
+console.error("Firebase error:", error);
+setStatus("Firebase не подключён.");
+renderEmptyLeaderboard();
 function renderEmptyLeaderboard() {
   document.getElementById("lb-body").innerHTML = `
     <tr>
@@ -1280,32 +967,16 @@ function renderEmptyLeaderboard() {
 
 async function loadLeaderboard() {
   const tbody = document.getElementById("lb-body");
-
   if (!firebaseReady || !db) {
     renderEmptyLeaderboard();
     return;
   }
 
-  tbody.innerHTML = `
-    <tr>
-      <td colspan="3" style="text-align:center">
-        Загрузка...
-      </td>
-    </tr>
-  `;
+  tbody.innerHTML = `<tr><td colspan="3" style="text-align:center">Загрузка...</td></tr>`;
 
   try {
-    const {
-      collection,
-      query,
-      where,
-      orderBy,
-      limit,
-      getDocs
-    } = window.firestoreModule;
-
+    const { collection, query, where, orderBy, limit, getDocs } = window.firestoreModule;
     const scoresRef = collection(db, "galaga_scores");
-
     const scoresQuery = query(
       scoresRef,
       where("difficulty", "==", difficulty),
@@ -1314,19 +985,16 @@ async function loadLeaderboard() {
     );
 
     const snapshot = await getDocs(scoresQuery);
-
     if (snapshot.empty) {
       renderEmptyLeaderboard();
       return;
     }
 
     tbody.innerHTML = "";
-
     let position = 1;
 
     snapshot.forEach(doc => {
       const data = doc.data();
-
       const tr = document.createElement("tr");
 
       const rank = document.createElement("td");
@@ -1342,25 +1010,15 @@ async function loadLeaderboard() {
       tr.append(rank, name, points);
       tbody.appendChild(tr);
     });
-
   } catch (error) {
     console.error("Leaderboard error:", error);
-
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="3" style="text-align:center;color:#f85149">
-          Ошибка загрузки рейтинга
-        </td>
-      </tr>
-    `;
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#f85149">Ошибка загрузки рейтинга</td></tr>`;
   }
 }
-
 
 async function saveScore() {
   const nameInput = document.getElementById("player-name");
   const saveButton = document.getElementById("save-score-btn");
-
   const name = nameInput.value.trim();
 
   if (!name) {
@@ -1374,7 +1032,6 @@ async function saveScore() {
   }
 
   const user = window.firebaseAuth?.currentUser;
-
   if (!user) {
     alert("Игрок не авторизован. Обновите страницу.");
     return;
@@ -1384,11 +1041,9 @@ async function saveScore() {
     saveButton.disabled = true;
     saveButton.textContent = "Сохранение...";
   }
-
-  try {
-    const { collection, addDoc, serverTimestamp } =
-      window.firestoreModule;
-
+  
+try {
+    const { collection, addDoc, serverTimestamp } = window.firestoreModule;
     await addDoc(collection(db, "galaga_scores"), {
       name: name,
       score: score,
@@ -1399,44 +1054,31 @@ async function saveScore() {
     });
 
     alert("Рекорд успешно сохранён!");
-
+    document.getElementById("game-modal").style.display = "none";
     await loadLeaderboard();
-    
   } catch (error) {
     console.error("Ошибка сохранения рекорда:", error);
     alert("Не удалось сохранить рекорд. Попробуйте ещё раз.");
-
   } finally {
     if (saveButton) {
       saveButton.disabled = false;
-      saveButton.textContent = "СОХРАНИТЬ";
+      saveButton.textContent = "Сохранить";
     }
   }
 }
 
-document.getElementById("save-score-btn")
-  .addEventListener("click", saveScore);
-
-document.getElementById("save-score-btn")
-  .addEventListener("click", saveScore);
-
-document.getElementById("close-modal-btn")
-  .addEventListener("click", () => {
-    document.getElementById("game-modal").style.display =
-      "none";
-  });
+document.getElementById("save-score-btn").addEventListener("click", saveScore);
+document.getElementById("close-modal-btn").addEventListener("click", () => {
+  document.getElementById("game-modal").style.display = "none";
+});
 
 updateHUD();
-
-document.getElementById("lb-diff-label").textContent =
-  settings.name;
-
+document.getElementById("lb-diff-label").textContent = settings.name;
 renderEmptyLeaderboard();
 initializeFirebase();
 setStatus("Готов к запуску!");
 drawBackground();
 drawPlayer();
-
 </script>
 </body>
 </html>
