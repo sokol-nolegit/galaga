@@ -999,24 +999,36 @@ function endGame() {
 }
 
 document.addEventListener("keydown", event => {
-  if (
-    ["ArrowLeft", "ArrowRight", "Space"].includes(event.code)
-  ) {
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code)) {
     event.preventDefault();
   }
-
-  if (event.code === "ArrowLeft" || event.code === "KeyA") {
-    keys.left = true;
-  }
-
-  if (event.code === "ArrowRight" || event.code === "KeyD") {
-    keys.right = true;
-  }
-
-  if (event.code === "Space") {
-    keys.fire = true;
-  }
+  if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = true;
+  if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = true;
+  if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = true;
+  if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = true;
+  if (event.code === "Space") keys.fire = true;
 });
+
+document.addEventListener("keyup", event => {
+  if (event.code === "ArrowLeft" || event.code === "KeyA") keys.left = false;
+  if (event.code === "ArrowRight" || event.code === "KeyD") keys.right = false;
+  if (event.code === "ArrowUp" || event.code === "KeyW") keys.up = false;
+  if (event.code === "ArrowDown" || event.code === "KeyS") keys.down = false;
+  if (event.code === "Space") keys.fire = false;
+});
+
+window.addEventListener("blur", () => {
+  keys.left = false;
+  keys.right = false;
+  keys.up = false;
+  keys.down = false;
+  keys.fire = false;
+});
+
+bindMobileButton("left", "left");
+bindMobileButton("right", "right");
+bindMobileButton("up", "up");
+bindMobileButton("down", "down");
 
 document.addEventListener("keyup", event => {
   if (event.code === "ArrowLeft" || event.code === "KeyA") {
